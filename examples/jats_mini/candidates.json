@@ -1,0 +1,144 @@
+{
+  "mode": "curated",
+  "description": "Candidates for the synthetic JATS mini fixture. Quotes are exact paragraph substrings; locations must resolve to paragraph_id, never to PDF page/bbox.",
+  "nodes": [
+    {
+      "name": "DenseNet",
+      "type": "method",
+      "aliases": ["DenseNets", "Dense Convolutional Network"],
+      "evidence": [
+        {"paper_id": "J1", "quote": "Dense Convolutional Network (DenseNet)"},
+        {"paper_id": "J1", "quote": "DenseNets achieve lower error rates than ResNet on CIFAR-10."}
+      ]
+    },
+    {
+      "name": "Dense Convolutional Network",
+      "type": "method",
+      "aliases": ["DenseNet"],
+      "evidence": [
+        {"paper_id": "J1", "quote": "We introduce the Dense Convolutional Network (DenseNet), which uses dense connectivity."}
+      ]
+    },
+    {
+      "name": "ResNet",
+      "type": "method",
+      "aliases": ["ResNets", "Residual Networks"],
+      "evidence": [
+        {"paper_id": "J2", "quote": "Residual Networks (ResNets) are strong baselines for image classification."},
+        {"paper_id": "J2", "quote": "On ImageNet, ResNet is evaluated with 50 layers."}
+      ]
+    },
+    {
+      "name": "Residual Networks",
+      "type": "method",
+      "aliases": ["ResNets"],
+      "evidence": [
+        {"paper_id": "J2", "quote": "Residual Networks (ResNets) are strong baselines for image classification."}
+      ]
+    },
+    {
+      "name": "CIFAR-10",
+      "type": "dataset",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "J1", "quote": "DenseNets achieve lower error rates than ResNet on CIFAR-10."}
+      ]
+    },
+    {
+      "name": "CIFAR-100",
+      "type": "dataset",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "J1", "quote": "The evaluations use CIFAR-10 and CIFAR-100."}
+      ]
+    },
+    {
+      "name": "ImageNet",
+      "type": "dataset",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "J2", "quote": "On ImageNet, ResNet is evaluated with 50 layers."}
+      ]
+    },
+    {
+      "name": "dense connectivity",
+      "type": "component",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "J1", "quote": "We introduce the Dense Convolutional Network (DenseNet), which uses dense connectivity."}
+      ]
+    },
+    {
+      "name": "shortcut connection",
+      "type": "component",
+      "aliases": ["shortcut connections"],
+      "evidence": [
+        {"paper_id": "J2", "quote": "ResNet uses shortcut connections."}
+      ]
+    },
+    {
+      "name": "image classification",
+      "type": "task",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "J2", "quote": "Residual Networks (ResNets) are strong baselines for image classification."}
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_name": "DenseNet",
+      "target_name": "ResNet",
+      "relation": "outperforms",
+      "condition": "lower error rates on CIFAR-10",
+      "evidence": [
+        {"paper_id": "J1", "quote": "DenseNets achieve lower error rates than ResNet on CIFAR-10."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "dense connectivity",
+      "relation": "uses",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "J1", "quote": "We introduce the Dense Convolutional Network (DenseNet), which uses dense connectivity."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "CIFAR-10",
+      "relation": "evaluated_on",
+      "condition": "CIFAR-10",
+      "evidence": [
+        {"paper_id": "J1", "quote": "DenseNets achieve lower error rates than ResNet on CIFAR-10."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "ImageNet",
+      "relation": "evaluated_on",
+      "condition": "ImageNet; 50 layers",
+      "evidence": [
+        {"paper_id": "J2", "quote": "On ImageNet, ResNet is evaluated with 50 layers."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "shortcut connection",
+      "relation": "uses",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "J2", "quote": "ResNet uses shortcut connections."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "image classification",
+      "relation": "targets",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "J2", "quote": "Residual Networks (ResNets) are strong baselines for image classification."}
+      ]
+    }
+  ]
+}

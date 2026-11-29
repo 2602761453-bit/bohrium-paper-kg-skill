@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/paper-kg/graph-schema-1.0.0.json",
+  "title": "Paper Knowledge Graph (evidence-first, closed relation vocabulary)",
+  "description": "Schema for a two-paper knowledge graph. Every node and edge carries at least one evidence record. In PDF mode evidence has page + bbox + quote; in JATS/text mode evidence has source paragraph_id + quote and MUST NOT invent a PDF page or bbox.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "graph_id",
+    "generated_at",
+    "corpus",
+    "nodes",
+    "edges",
+    "merge_records",
+    "quarantine",
+    "stats"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "graph_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "corpus": { "$ref": "#/$defs/Corpus" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/Node" } },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/Edge" } },
+    "merge_records": { "type": "array", "items": { "$ref": "#/$defs/MergeRecord" } },
+    "quarantine": { "type": "array", "items": { "$ref": "#/$defs/QuarantineItem" } },
+    "validation_summary": { "$ref": "#/$defs/ValidationSummary" },
+    "stats": { "$ref": "#/$defs/Stats" }
+  },
+  "$defs": {
+    "Corpus": {
+      "type": "object",
+      "required": ["papers"],
+      "properties": {
+        "papers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Paper" }
+        }
+      }
+    },
+    "Paper": {
+      "type": "object",
+      "required": ["paper_id", "title", "authors", "source_path", "source_sha256", "input_mode"],
+      "properties": {
+        "paper_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "source_path": { "type": "string" },
+        "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "input_mode": { "enum": ["pdf", "jats_json", "plain_text"] },
+        "license": { "type": ["string", "null"] },
+        "doi": { "type": ["string", "null"] },
+        "page_count": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "Node": {
+      "type": "object",
+      "required": ["id", "name", "type", "aliases", "paper_ids", "evidence", "confidence"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^N[0-9]{4,}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": ["method", "component", "dataset", "metric", "task", "material", "researcher", "finding"]
+        },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "paper_ids": { "type": "array", "items": { "type": "string" } },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Evidence" }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "Edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "target",
+        "relation",
+        "directed",
+        "condition",
+        "evidence",
+        "confidence",
+        "verified"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^R[0-9]{4,}$" },
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "relation": {
+          "enum": [
+            "uses",
+            "improves",
+            "outperforms",
+            "compares_with",
+            "evaluated_on",
+            "targets",
+            "measured_by",
+            "part_of",
+            "derived_from",
+            "supports",
+            "contradicts",
+            "authored_by"
+          ]
+        },
+        "directed": { "const": true },
+        "condition": { "type": ["string", "null"] },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Evidence" }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "verified": { "type": "boolean" },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "paper_id",
+        "source_kind",
+        "quote",
+        "location",
+        "strength",
+        "verified",
+        "verification"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "pattern": "^E[0-9]{4,}$" },
+        "paper_id": { "type": "string", "minLength": 1 },
+        "source_kind": { "enum": ["pdf", "jats_json", "plain_text", "manual"] },
+        "quote": { "type": "string", "minLength": 8 },
+        "location": { "$ref": "#/$defs/Location" },
+        "strength": { "enum": ["direct", "indirect", "weak"] },
+        "verified": { "type": "boolean" },
+        "verification": { "$ref": "#/$defs/Verification" },
+        "supports": { "type": "string" }
+      }
+    },
+    "Location": {
+      "type": "object",
+      "required": ["page", "bbox", "paragraph_id", "char_span"],
+      "properties": {
+        "page": { "type": ["integer", "null"], "minimum": 1 },
+        "bbox": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "prefixItems": [
+                { "type": "number" },
+                { "type": "number" },
+                { "type": "number" },
+                { "type": "number" }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        },
+        "bbox_space": { "enum": ["pdf_points_top_left", "pdf_points_bottom_left", null] },
+        "paragraph_id": { "type": ["string", "null"] },
+        "char_span": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        }
+      }
+    },
+    "Verification": {
+      "type": "object",
+      "required": ["status", "method", "checked_at"],
+      "properties": {
+        "status": { "enum": ["verified", "rejected", "downgraded", "not_checked"] },
+        "method": {
+          "enum": ["pdf_quote_bbox", "jats_text_exact", "plain_text_exact", "manual_review", "not_checked"]
+        },
+        "checked_at": { "type": "string", "format": "date-time" },
+        "quote_match": { "enum": ["exact_normalized", "fuzzy", "none"] },
+        "bbox_iou": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "word_span": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "prefixItems": [{ "type": "integer", "minimum": 0 }, { "type": "integer", "minimum": 0 }],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "reason_code": { "type": ["string", "null"] },
+        "detail": { "type": ["string", "null"] }
+      }
+    },
+    "MergeRecord": {
+      "type": "object",
+      "required": [
+        "merge_id",
+        "canonical_id",
+        "merged_node_ids",
+        "canonical_name",
+        "merged_names",
+        "basis",
+        "confidence",
+        "decision",
+        "review"
+      ],
+      "properties": {
+        "merge_id": { "type": "string", "pattern": "^M[0-9]{4,}$" },
+        "canonical_id": { "type": "string" },
+        "merged_node_ids": { "type": "array", "items": { "type": "string" } },
+        "canonical_name": { "type": "string" },
+        "merged_names": { "type": "array", "items": { "type": "string" } },
+        "basis": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/MergeBasis" }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "decision": { "enum": ["merge", "keep_separate"] },
+        "review": {
+          "type": "object",
+          "required": ["reviewer", "reviewed_at"],
+          "properties": {
+            "reviewer": { "type": "string" },
+            "reviewed_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "MergeBasis": {
+      "type": "object",
+      "required": ["code", "detail"],
+      "properties": {
+        "code": {
+          "enum": [
+            "exact_normalized",
+            "plural_variant",
+            "case_variant",
+            "punctuation_variant",
+            "explicit_apposition",
+            "acronym_initialism",
+            "acronym_expansion",
+            "cross_paper_same_surface",
+            "synonym_lexicon",
+            "manual_review",
+            "type_mismatch",
+            "different_referent",
+            "generic_term",
+            "acronym_collision",
+            "insufficient_evidence"
+          ]
+        },
+        "detail": { "type": "string" },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "QuarantineItem": {
+      "type": "object",
+      "required": ["item_kind", "reason_code", "reason", "original_item"],
+      "properties": {
+        "item_kind": { "enum": ["node", "edge", "alias", "merge_candidate", "evidence"] },
+        "reason_code": {
+          "enum": [
+            "quote_not_found",
+            "bbox_mismatch",
+            "page_out_of_range",
+            "paragraph_not_found",
+            "relation_not_in_vocab",
+            "evidence_missing",
+            "type_invalid",
+            "entity_alignment_conflict",
+            "insufficient_direct_evidence",
+            "duplicate_edge",
+            "endpoint_not_in_quote",
+            "unsupported_location",
+            "condition_missing"
+          ]
+        },
+        "reason": { "type": "string" },
+        "original_item": { "type": "object" },
+        "failed_evidence_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ValidationSummary": {
+      "type": "object",
+      "required": ["checked_at", "mode", "evidence_checked", "evidence_verified", "evidence_rejected"],
+      "properties": {
+        "checked_at": { "type": "string", "format": "date-time" },
+        "mode": { "enum": ["pdf", "jats_json", "mixed"] },
+        "evidence_checked": { "type": "integer", "minimum": 0 },
+        "evidence_verified": { "type": "integer", "minimum": 0 },
+        "evidence_rejected": { "type": "integer", "minimum": 0 },
+        "min_bbox_iou": { "type": "number", "minimum": 0, "maximum": 1 },
+        "report_path": { "type": ["string", "null"] }
+      }
+    },
+    "Stats": {
+      "type": "object",
+      "required": [
+        "papers",
+        "nodes",
+        "edges",
+        "merge_records",
+        "conflicts",
+        "quarantined_nodes",
+        "quarantined_edges"
+      ],
+      "properties": {
+        "papers": { "type": "integer", "minimum": 1 },
+        "nodes": { "type": "integer", "minimum": 0 },
+        "edges": { "type": "integer", "minimum": 0 },
+        "merge_records": { "type": "integer", "minimum": 0 },
+        "conflicts": { "type": "integer", "minimum": 0 },
+        "quarantined_nodes": { "type": "integer", "minimum": 0 },
+        "quarantined_edges": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

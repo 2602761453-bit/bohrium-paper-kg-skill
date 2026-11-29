@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "description": "Curated cross-paper synonym/alias lexicon. An entry is only a MERGE CANDIDATE: the aligner must still find a verified quote containing the alias (or an explicit apposition) before merging. Generic terms are listed under non_merges instead of aliases.",
+  "entries": [
+    {
+      "canonical": "ResNet",
+      "type": "method",
+      "aliases": [
+        "ResNets",
+        "Residual Network",
+        "Residual Networks",
+        "residual network",
+        "residual networks",
+        "residual net",
+        "residual nets",
+        "Deep Residual Learning",
+        "deep residual networks"
+      ],
+      "required_support": "explicit_apposition_or_cross_paper_surface",
+      "evidence_hint": "P2: 'Residual Networks (ResNets)'; P1 title: 'Deep Residual Learning for Image Recognition'; P1: 'residual nets (ResNets)'",
+      "confidence": 0.82,
+      "notes": "Do not merge a generic 'residual network' mention that clearly refers to another residual architecture; require the quote to name ResNet/ResNets or the paper's own framework."
+    },
+    {
+      "canonical": "DenseNet",
+      "type": "method",
+      "aliases": [
+        "DenseNets",
+        "Dense Convolutional Network",
+        "Dense Convolutional Networks",
+        "dense convolutional network"
+      ],
+      "required_support": "explicit_apposition",
+      "evidence_hint": "P2: 'Dense Convolutional Network (DenseNet)' and 'we refer to our approach as Dense Convolutional Network (DenseNet)'",
+      "confidence": 0.92,
+      "notes": "The full form and acronym must be tied by an apposition in the source; do not invent the expansion."
+    },
+    {
+      "canonical": "ImageNet",
+      "type": "dataset",
+      "aliases": ["ImageNet dataset", "ImageNet classification dataset"],
+      "required_support": "verified_quote",
+      "evidence_hint": "P1: 'On the ImageNet dataset we evaluate residual nets'; P2: 'CIFAR-10, CIFAR-100, SVHN, and ImageNet'",
+      "confidence": 0.75,
+      "notes": "Do not merge the ILSVRC competition/task with the ImageNet dataset unless the source explicitly equates them."
+    },
+    {
+      "canonical": "CIFAR-10",
+      "type": "dataset",
+      "aliases": ["CIFAR10", "CIFAR 10"],
+      "required_support": "verified_quote",
+      "evidence_hint": "P1: 'We also present analysis on CIFAR-10'; P2: 'CIFAR-10, CIFAR-100, SVHN, and ImageNet'",
+      "confidence": 0.9,
+      "notes": "Punctuation-only variant; keep CIFAR-100 separate."
+    },
+    {
+      "canonical": "shortcut connection",
+      "type": "component",
+      "aliases": ["shortcut connections", "shortcut", "identity shortcut", "identity shortcuts"],
+      "required_support": "verified_quote",
+      "evidence_hint": "P1: 'The shortcut connections in Eqn.(1) introduce neither extra parameter nor computation complexity.'",
+      "confidence": 0.78,
+      "notes": "Keep 'highway network gated shortcut' distinct from ResNet identity shortcut."
+    }
+  ],
+  "non_merges": [
+    {
+      "candidates": ["ResNet", "DenseNet"],
+      "reason_code": "different_referent",
+      "detail": "Different methods; P2 compares them, which is a relation, not an identity."
+    },
+    {
+      "candidates": ["ResNet", "Highway Network"],
+      "reason_code": "different_referent",
+      "detail": "Both use shortcut connections but differ in gating/parameterization; P1 explicitly contrasts them."
+    },
+    {
+      "candidates": ["plain network", "residual network"],
+      "reason_code": "different_referent",
+      "detail": "P1 uses 'plain' vs 'residual' as two architecture families in its ablation."
+    },
+    {
+      "candidates": ["ImageNet", "ILSVRC 2015"],
+      "reason_code": "different_referent",
+      "detail": "Dataset vs competition/task; do not merge without an explicit source statement."
+    },
+    {
+      "candidates": ["ResNet", "residual network (generic)"],
+      "reason_code": "generic_term",
+      "detail": "A generic family term must not absorb a specific named method unless the source names the method in the same reference."
+    }
+  ]
+}

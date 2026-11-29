@@ -1,0 +1,428 @@
+{
+  "mode": "curated",
+  "description": "Agent-authored candidates for the ResNet + DenseNet self-test. Every quote is copied from the source PDF text; extract_candidates.py resolves it to a real page+bbox. Duplicate nodes are intentional: they exercise the alias aligner and edge redirection.",
+  "nodes": [
+    {
+      "name": "ResNet",
+      "type": "method",
+      "aliases": ["ResNets", "residual networks", "residual nets", "Deep Residual Learning"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition"},
+        {"paper_id": "P1", "quote": "Next we evaluate 18-layer and 34layer residual nets (ResNets)."},
+        {"paper_id": "P1", "quote": "Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets (15.3/19.6 billion FLOPs)."}
+      ]
+    },
+    {
+      "name": "ResNets",
+      "type": "method",
+      "aliases": ["Residual Networks"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "Networks [34] and Residual Networks (ResNets) [11] have surpassed the 100-layer barrier."}
+      ]
+    },
+    {
+      "name": "Residual Networks",
+      "type": "method",
+      "aliases": ["ResNets", "residual nets"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "Networks [34] and Residual Networks (ResNets) [11] have surpassed the 100-layer barrier."}
+      ]
+    },
+    {
+      "name": "Deep Residual Learning",
+      "type": "method",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition"}
+      ]
+    },
+    {
+      "name": "DenseNet",
+      "type": "method",
+      "aliases": ["DenseNets", "Dense Convolutional Network", "Densely Connected Convolutional Networks"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "DenseNets achieve lower error rates while using fewer parameters than ResNet."},
+        {"paper_id": "P2", "quote": "Our proposed DenseNet architecture explicitly differentiates between information that is added to the network and information that is preserved."},
+        {"paper_id": "P2", "quote": "Densely Connected Convolutional Networks"}
+      ]
+    },
+    {
+      "name": "Dense Convolutional Network",
+      "type": "method",
+      "aliases": ["DenseNet", "Densely Connected Convolutional Networks"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "In this paper, we embrace this observation and introduce the Dense Convolutional Network (DenseNet), which connects each layer to every other layer in a feed-forward fashion."},
+        {"paper_id": "P2", "quote": "Because of its dense connectivity pattern, we refer to our approach as Dense Convolutional Network (DenseNet)."},
+        {"paper_id": "P2", "quote": "Densely Connected Convolutional Networks"}
+      ]
+    },
+    {
+      "name": "shortcut connection",
+      "type": "component",
+      "aliases": ["shortcut connections", "identity shortcuts"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "The shortcut connections in Eqn.(1) introduce neither extra parameter nor computation complexity."},
+        {"paper_id": "P1", "quote": "Next we evaluate 18-layer and 34layer residual nets (ResNets). The baseline architectures are the same as the above plain nets, expect that a shortcut connection is added to each pair of 3×3 filters as in Fig. 3 (right)."}
+      ]
+    },
+    {
+      "name": "identity mapping",
+      "type": "component",
+      "aliases": ["identity mappings"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "The degradation problem suggests that the solvers might have difficulties in approximating identity mappings by multiple nonlinear layers."}
+      ]
+    },
+    {
+      "name": "residual learning",
+      "type": "component",
+      "aliases": ["residual learning framework"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously."}
+      ]
+    },
+    {
+      "name": "dense connectivity",
+      "type": "component",
+      "aliases": ["dense connectivity pattern"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "Because of its dense connectivity pattern, we refer to our approach as Dense Convolutional Network (DenseNet)."}
+      ]
+    },
+    {
+      "name": "dense block",
+      "type": "component",
+      "aliases": ["dense blocks"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "A 5-layer dense block with a growth rate of k = 4."}
+      ]
+    },
+    {
+      "name": "batch normalization",
+      "type": "component",
+      "aliases": ["BN"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "We adopt batch normalization (BN) [16] right after each convolution and before activation, following [16]."}
+      ]
+    },
+    {
+      "name": "ImageNet",
+      "type": "dataset",
+      "aliases": ["ImageNet dataset"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers"}
+      ]
+    },
+    {
+      "name": "ImageNet",
+      "type": "dataset",
+      "aliases": ["ImageNet dataset"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "name": "CIFAR-10",
+      "type": "dataset",
+      "aliases": ["CIFAR10"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "We also present analysis on CIFAR-10 with 100 and 1000 layers."}
+      ]
+    },
+    {
+      "name": "CIFAR-10",
+      "type": "dataset",
+      "aliases": ["CIFAR10"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "name": "CIFAR-100",
+      "type": "dataset",
+      "aliases": ["CIFAR100"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "name": "SVHN",
+      "type": "dataset",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "name": "top-1 error",
+      "type": "metric",
+      "aliases": ["top-1"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Top-1 error (%, 10-crop testing) on ImageNet validation. Here the ResNets have no extra parameter compared to their plain counterparts."}
+      ]
+    },
+    {
+      "name": "top-1 error",
+      "type": "metric",
+      "aliases": ["top-1"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "top-1 and top-5 error rates on the ImageNet validation set"}
+      ]
+    },
+    {
+      "name": "top-5 error",
+      "type": "metric",
+      "aliases": ["top-5"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%."}
+      ]
+    },
+    {
+      "name": "error rate",
+      "type": "metric",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P2", "quote": "DenseNets achieve lower error rates while using fewer parameters than ResNet."}
+      ]
+    },
+    {
+      "name": "image classification",
+      "type": "task",
+      "aliases": ["image recognition"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition"}
+      ]
+    },
+    {
+      "name": "object recognition",
+      "type": "task",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate our proposed architecture on four highly competitive object recognition benchmark tasks (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "name": "degradation problem",
+      "type": "finding",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P1", "quote": "The degradation problem suggests that the solvers might have difficulties in approximating identity mappings by multiple nonlinear layers."}
+      ]
+    },
+    {
+      "name": "vanishing gradient",
+      "type": "finding",
+      "aliases": ["vanishing-gradient"],
+      "evidence": [
+        {"paper_id": "P2", "quote": "DenseNets have several compelling advantages: they alleviate the vanishing-gradient problem, strengthen feature propagation, encourage feature reuse, and substantially reduce the number of parameters."}
+      ]
+    },
+    {
+      "name": "VGG",
+      "type": "method",
+      "aliases": ["VGG nets"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets (15.3/19.6 billion FLOPs)."}
+      ]
+    },
+    {
+      "name": "plain network",
+      "type": "method",
+      "aliases": ["plain networks", "plain net", "plain nets"],
+      "evidence": [
+        {"paper_id": "P1", "quote": "The results in Table 2 show that the deeper 34-layer plain net has higher validation error than the shallower 18-layer plain net."},
+        {"paper_id": "P1", "quote": "Our extremely deep residual nets are easy to optimize, but the counterpart \"plain\" nets (that simply stack layers) exhibit higher training error when the depth increases"}
+      ]
+    },
+    {
+      "name": "Kaiming He",
+      "type": "researcher",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition Kaiming He"}
+      ]
+    },
+    {
+      "name": "Gao Huang",
+      "type": "researcher",
+      "aliases": [],
+      "evidence": [
+        {"paper_id": "P2", "quote": "Densely Connected Convolutional Networks Gao Huang"}
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_name": "DenseNet",
+      "target_name": "ResNet",
+      "relation": "outperforms",
+      "condition": "lower error rates with fewer parameters; CIFAR/SVHN (Table 2)",
+      "evidence": [
+        {"paper_id": "P2", "quote": "DenseNets achieve lower error rates while using fewer parameters than ResNet."},
+        {"paper_id": "P2", "quote": "The results in Table 2 indicate that DenseNets utilize parameters more efficiently than alternative architectures (in particular, ResNets)."}
+      ]
+    },
+    {
+      "source_name": "Dense Convolutional Network",
+      "target_name": "Residual Networks",
+      "relation": "compares_with",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P2", "quote": "This constitutes a major difference between DenseNets and ResNets."}
+      ]
+    },
+    {
+      "source_name": "Dense Convolutional Network",
+      "target_name": "Residual Networks",
+      "relation": "compares_with",
+      "condition": "ImageNet top-1/FLOPs comparison (Figure 3)",
+      "evidence": [
+        {"paper_id": "P2", "quote": "The results presented in the figure reveal that DenseNets perform on par with the state-of-the-art ResNets, whilst requiring significantly fewer parameters and computation to achieve comparable performance."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "ImageNet",
+      "relation": "evaluated_on",
+      "condition": "ImageNet classification; single-crop / 10-crop",
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "CIFAR-10",
+      "relation": "evaluated_on",
+      "condition": "CIFAR-10 classification",
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "CIFAR-100",
+      "relation": "evaluated_on",
+      "condition": "CIFAR-100 classification",
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "SVHN",
+      "relation": "evaluated_on",
+      "condition": "SVHN classification",
+      "evidence": [
+        {"paper_id": "P2", "quote": "We evaluate DenseNets on four highly competitive benchmark datasets (CIFAR-10, CIFAR-100, SVHN, and ImageNet)."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "dense connectivity",
+      "relation": "uses",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P2", "quote": "Because of its dense connectivity pattern, we refer to our approach as Dense Convolutional Network (DenseNet)."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "error rate",
+      "relation": "measured_by",
+      "condition": "CIFAR/SVHN (Table 2)",
+      "evidence": [
+        {"paper_id": "P2", "quote": "DenseNets achieve lower error rates while using fewer parameters than ResNet."}
+      ]
+    },
+    {
+      "source_name": "DenseNet",
+      "target_name": "top-1 error",
+      "relation": "measured_by",
+      "condition": "ImageNet validation; single-crop",
+      "evidence": [
+        {"paper_id": "P2", "quote": "Figure 3 shows the single-crop top-1 validation errors of DenseNets and ResNets as a function of the number of parameters (left) and FLOPs (right)."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "ImageNet",
+      "relation": "evaluated_on",
+      "condition": "ImageNet classification; up to 152 layers",
+      "evidence": [
+        {"paper_id": "P1", "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers"}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "CIFAR-10",
+      "relation": "evaluated_on",
+      "condition": "CIFAR-10; deeper non-bottleneck ResNets",
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deeper non-bottleneck ResNets (e.g., Fig. 5 left) also gain accuracy from increased depth (as shown on CIFAR-10), but are not as economical as the bottleneck ResNets."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "shortcut connection",
+      "relation": "uses",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P1", "quote": "Next we evaluate 18-layer and 34layer residual nets (ResNets). The baseline architectures are the same as the above plain nets, expect that a shortcut connection is added to each pair of 3×3 filters as in Fig. 3 (right)."}
+      ]
+    },
+    {
+      "source_name": "Deep Residual Learning",
+      "target_name": "image classification",
+      "relation": "targets",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition"}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "top-1 error",
+      "relation": "measured_by",
+      "condition": "ImageNet validation; 10-crop",
+      "evidence": [
+        {"paper_id": "P1", "quote": "Top-1 error (%, 10-crop testing) on ImageNet validation. Here the ResNets have no extra parameter compared to their plain counterparts."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "top-5 error",
+      "relation": "measured_by",
+      "condition": "ImageNet validation; single-model",
+      "evidence": [
+        {"paper_id": "P1", "quote": "Our 152-layer ResNet has a single-model top-5 validation error of 4.49%."}
+      ]
+    },
+    {
+      "source_name": "ResNet",
+      "target_name": "VGG",
+      "relation": "compares_with",
+      "condition": "ImageNet; FLOPs comparison",
+      "evidence": [
+        {"paper_id": "P1", "quote": "Remarkably, although the depth is significantly increased, the 152-layer ResNet (11.3 billion FLOPs) still has lower complexity than VGG-16/19 nets (15.3/19.6 billion FLOPs)."}
+      ]
+    },
+    {
+      "source_name": "Deep Residual Learning",
+      "target_name": "Kaiming He",
+      "relation": "authored_by",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P1", "quote": "Deep Residual Learning for Image Recognition Kaiming He"}
+      ]
+    },
+    {
+      "source_name": "Dense Convolutional Network",
+      "target_name": "Gao Huang",
+      "relation": "authored_by",
+      "condition": null,
+      "evidence": [
+        {"paper_id": "P2", "quote": "Densely Connected Convolutional Networks Gao Huang"}
+      ]
+    }
+  ]
+}

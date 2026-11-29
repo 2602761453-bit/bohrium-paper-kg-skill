@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "schema_version": 1,
+  "bbox_iou_pass": 0.6,
+  "bbox_iou_downgrade": 0.3,
+  "min_quote_chars": 8,
+  "require_direct_edge_evidence": true,
+  "endpoint_mention_check": true,
+  "jats": {
+    "forbid_page_bbox": true,
+    "location_fields": ["paragraph_id", "char_span"]
+  },
+  "pdf": {
+    "bbox_space": "pdf_points_top_left",
+    "coordinate_source": "pdftotext -bbox-layout",
+    "soft_hyphen_repair": true
+  }
+}

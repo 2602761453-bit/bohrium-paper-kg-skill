@@ -1,0 +1,200 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "policy": "Closed-world predicate list. Every edge.relation MUST be one of the names below. A predicate not in this list is rejected with reason_code 'relation_not_in_vocab' and moved to quarantine; it is never silently mapped to a nearby predicate. Each edge also needs at least one verified direct evidence quote that mentions both endpoints and the relation cue.",
+  "direction_convention": "The source is the actor/part/claim; the target is the object/whole/claim being acted on. Read every edge as 'source <relation> target'.",
+  "relations": [
+    {
+      "name": "uses",
+      "label_zh": "使用",
+      "definition": "The source method/approach adopts the target method or component as part of its design, training, or implementation.",
+      "source_types": ["method"],
+      "target_types": ["method", "component"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["uses", "use", "employs", "adopts", "incorporates", "based on", "built with"],
+      "positive_example": {
+        "source": "DenseNet",
+        "target": "dense connectivity",
+        "quote": "Because of its dense connectivity pattern, we refer to our approach as Dense Convolutional Network (DenseNet)."
+      },
+      "negative_example": "Two methods merely co-occur in a sentence, or a citation appears without the source explicitly adopting the target."
+    },
+    {
+      "name": "improves",
+      "label_zh": "改进",
+      "definition": "The source method reports an improvement in accuracy, efficiency, or trainability relative to the target method or component. The improvement claim must be explicit in the source text.",
+      "source_types": ["method"],
+      "target_types": ["method", "component"],
+      "directed": true,
+      "condition_required": true,
+      "cue_phrases": ["improves", "improve", "improved", "reduces", "higher accuracy", "lower error", "better than", "gain"],
+      "positive_example": {
+        "source": "pre-activation ResNet",
+        "target": "original ResNet",
+        "quote": "Our derived pre-activation ResNet ... is easier to optimize, and enjoys better generalization."
+      },
+      "negative_example": "A general aspiration ('we hope to improve') without a reported relation to the target."
+    },
+    {
+      "name": "outperforms",
+      "label_zh": "优于",
+      "definition": "The source method achieves a better measured result than the target method on a stated dataset/metric. This is an empirical superiority edge, stricter than 'improves'.",
+      "source_types": ["method"],
+      "target_types": ["method"],
+      "directed": true,
+      "condition_required": true,
+      "cue_phrases": ["outperforms", "surpasses", "beats", "better than", "higher accuracy than", "lower error than"],
+      "positive_example": {
+        "source": "DenseNet",
+        "target": "ResNet",
+        "quote": "DenseNet ... outperforms ResNet with fewer parameters and computation."
+      },
+      "negative_example": "A comparison table without a sentence or caption that states which method is better."
+    },
+    {
+      "name": "compares_with",
+      "label_zh": "对比",
+      "definition": "The source method is explicitly compared with the target method without asserting superiority in the quoted sentence. Use 'outperforms' or 'improves' when superiority is asserted.",
+      "source_types": ["method"],
+      "target_types": ["method"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["compare", "compared with", "comparison", "in contrast to"],
+      "positive_example": {
+        "source": "DenseNet",
+        "target": "ResNet",
+        "quote": "Crucially, in contrast to ResNets, we never combine features through summation before they are passed into a layer; instead, we combine features by concatenating them."
+      },
+      "negative_example": "Using 'in contrast to' to introduce an unrelated concept that is not a method."
+    },
+    {
+      "name": "evaluated_on",
+      "label_zh": "在……上评测",
+      "definition": "The source method is trained and/or evaluated on the target dataset or benchmark in the reported experiments.",
+      "source_types": ["method"],
+      "target_types": ["dataset"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["evaluate on", "evaluated on", "trained on", "experiments on", "benchmark", "test set"],
+      "positive_example": {
+        "source": "ResNet",
+        "target": "ImageNet",
+        "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers."
+      },
+      "negative_example": "Mentioning a dataset only as related work or as a future possibility."
+    },
+    {
+      "name": "targets",
+      "label_zh": "面向任务",
+      "definition": "The source method is designed for or applied to the target task.",
+      "source_types": ["method"],
+      "target_types": ["task"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["for", "task", "applied to", "addressing", "recognition", "detection"],
+      "positive_example": {
+        "source": "ResNet",
+        "target": "image classification",
+        "quote": "Deep Residual Learning for Image Recognition"
+      },
+      "negative_example": "A task mentioned only as background motivation, not as what the method does."
+    },
+    {
+      "name": "measured_by",
+      "label_zh": "以……度量",
+      "definition": "The performance of the source method is reported using the target metric.",
+      "source_types": ["method"],
+      "target_types": ["metric"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["error", "accuracy", "top-1", "top-5", "measured by", "reported"],
+      "positive_example": {
+        "source": "ResNet",
+        "target": "top-1 error",
+        "quote": "An ensemble of these residual nets achieves 3.57% error on the ImageNet test set."
+      },
+      "negative_example": "A metric named in a related-work paragraph with no result for the source method."
+    },
+    {
+      "name": "part_of",
+      "label_zh": "属于",
+      "definition": "The source component/technique is a constituent of the target method or architecture.",
+      "source_types": ["component"],
+      "target_types": ["method"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["part of", "component", "consists of", "contains", "block"],
+      "positive_example": {
+        "source": "shortcut connection",
+        "target": "ResNet",
+        "quote": "The shortcut connections in Eqn.(1) introduce neither extra parameter nor computation complexity."
+      },
+      "negative_example": "A component merely listed in the same paragraph without belonging to the method."
+    },
+    {
+      "name": "derived_from",
+      "label_zh": "衍生自",
+      "definition": "The source method explicitly extends, adapts, or builds on the target method (not merely cites it).",
+      "source_types": ["method"],
+      "target_types": ["method"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["extends", "builds on", "based on", "derived from", "follows"],
+      "positive_example": {
+        "source": "pre-activation ResNet",
+        "target": "ResNet",
+        "quote": "We present a new residual unit ... which is derived from the original residual unit."
+      },
+      "negative_example": "A citation in related work with no statement of derivation."
+    },
+    {
+      "name": "supports",
+      "label_zh": "支持",
+      "definition": "The source finding/claim is presented as evidence that supports the target finding/claim.",
+      "source_types": ["finding"],
+      "target_types": ["finding"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["supports", "consistent with", "confirms", "evidence that", "demonstrates"],
+      "positive_example": {
+        "source": "residual functions have small responses",
+        "target": "identity mappings provide reasonable preconditioning",
+        "quote": "The learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning."
+      },
+      "negative_example": "Two findings that merely appear in the same section."
+    },
+    {
+      "name": "contradicts",
+      "label_zh": "矛盾",
+      "definition": "The source finding/claim is explicitly presented as contradicting or challenging the target finding/claim.",
+      "source_types": ["finding"],
+      "target_types": ["finding", "method"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["contradicts", "contrary", "in contrast", "challenges", "does not support"],
+      "positive_example": {
+        "source": "degradation is not caused by overfitting",
+        "target": "overfitting explanation of degradation",
+        "quote": "The degradation problem ... is not caused by overfitting."
+      },
+      "negative_example": "A neutral contrast of methods ('in contrast to ResNets, we concatenate') is not a contradiction; use compares_with."
+    },
+    {
+      "name": "authored_by",
+      "label_zh": "作者",
+      "definition": "The source method is explicitly credited to the target researcher in the paper byline or acknowledgements.",
+      "source_types": ["method"],
+      "target_types": ["researcher"],
+      "directed": true,
+      "condition_required": false,
+      "cue_phrases": ["authors", "byline", "contributed"],
+      "positive_example": {
+        "source": "ResNet",
+        "target": "Kaiming He",
+        "quote": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun"
+      },
+      "negative_example": "A cited author of related work, not an author of the source method."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "version": "1.0.0",
+  "description": "Surface-form lexicon used by extract_candidates.py --mode rules. Canonical names are graph node names; patterns are matched case-insensitively with word boundaries, longest-first.",
+  "entities": [
+    {
+      "canonical": "ResNet",
+      "type": "method",
+      "patterns": ["ResNet", "ResNets", "residual network", "residual networks", "residual net", "residual nets", "Deep Residual Learning", "deep residual networks"],
+      "aliases": ["ResNets", "residual networks", "residual nets", "Deep Residual Learning"]
+    },
+    {
+      "canonical": "DenseNet",
+      "type": "method",
+      "patterns": ["DenseNet", "DenseNets", "Dense Convolutional Network", "Dense Convolutional Networks", "dense convolutional network"],
+      "aliases": ["DenseNets", "Dense Convolutional Network"]
+    },
+    {
+      "canonical": "plain network",
+      "type": "method",
+      "patterns": ["plain network", "plain networks", "plain net", "plain nets"],
+      "aliases": ["plain networks", "plain nets"]
+    },
+    {
+      "canonical": "Highway Network",
+      "type": "method",
+      "patterns": ["Highway Network", "Highway Networks", "highway network", "highway networks"],
+      "aliases": ["Highway Networks"]
+    },
+    {
+      "canonical": "VGG",
+      "type": "method",
+      "patterns": ["VGG", "VGG net", "VGG nets"],
+      "aliases": ["VGG nets"]
+    },
+    {
+      "canonical": "FractalNet",
+      "type": "method",
+      "patterns": ["FractalNet", "FractalNets"],
+      "aliases": ["FractalNets"]
+    },
+    {
+      "canonical": "pre-activation ResNet",
+      "type": "method",
+      "patterns": ["pre-activation ResNet", "pre-activation ResNets", "preactivation ResNet"],
+      "aliases": ["pre-activation ResNets"]
+    },
+    {
+      "canonical": "shortcut connection",
+      "type": "component",
+      "patterns": ["shortcut connection", "shortcut connections", "identity shortcut", "identity shortcuts", "shortcut", "shortcuts"],
+      "aliases": ["shortcut connections", "identity shortcuts"]
+    },
+    {
+      "canonical": "identity mapping",
+      "type": "component",
+      "patterns": ["identity mapping", "identity mappings"],
+      "aliases": ["identity mappings"]
+    },
+    {
+      "canonical": "residual learning",
+      "type": "component",
+      "patterns": ["residual learning", "residual learning framework", "residual function", "residual functions"],
+      "aliases": ["residual learning framework", "residual functions"]
+    },
+    {
+      "canonical": "dense connectivity",
+      "type": "component",
+      "patterns": ["dense connectivity", "dense connectivity pattern"],
+      "aliases": ["dense connectivity pattern"]
+    },
+    {
+      "canonical": "dense block",
+      "type": "component",
+      "patterns": ["dense block", "dense blocks"],
+      "aliases": ["dense blocks"]
+    },
+    {
+      "canonical": "batch normalization",
+      "type": "component",
+      "patterns": ["batch normalization", "batch normalization (BN)", "BN"],
+      "aliases": ["BN"]
+    },
+    {
+      "canonical": "ReLU",
+      "type": "component",
+      "patterns": ["ReLU", "ReLUs"],
+      "aliases": []
+    },
+    {
+      "canonical": "dropout",
+      "type": "component",
+      "patterns": ["dropout"],
+      "aliases": []
+    },
+    {
+      "canonical": "ImageNet",
+      "type": "dataset",
+      "patterns": ["ImageNet dataset", "ImageNet classification dataset", "ImageNet"],
+      "aliases": ["ImageNet dataset"]
+    },
+    {
+      "canonical": "CIFAR-10",
+      "type": "dataset",
+      "patterns": ["CIFAR-10", "CIFAR10", "CIFAR 10"],
+      "aliases": ["CIFAR10"]
+    },
+    {
+      "canonical": "CIFAR-100",
+      "type": "dataset",
+      "patterns": ["CIFAR-100", "CIFAR100", "CIFAR 100"],
+      "aliases": ["CIFAR100"]
+    },
+    {
+      "canonical": "SVHN",
+      "type": "dataset",
+      "patterns": ["SVHN"],
+      "aliases": []
+    },
+    {
+      "canonical": "COCO",
+      "type": "dataset",
+      "patterns": ["COCO"],
+      "aliases": []
+    },
+    {
+      "canonical": "ILSVRC",
+      "type": "task",
+      "patterns": ["ILSVRC 2015", "ILSVRC2015", "ILSVRC"],
+      "aliases": ["ILSVRC 2015"]
+    },
+    {
+      "canonical": "top-1 error",
+      "type": "metric",
+      "patterns": ["top-1 error", "top-1 errors", "top-1"],
+      "aliases": ["top-1"]
+    },
+    {
+      "canonical": "top-5 error",
+      "type": "metric",
+      "patterns": ["top-5 error", "top-5 errors", "top-5"],
+      "aliases": ["top-5"]
+    },
+    {
+      "canonical": "accuracy",
+      "type": "metric",
+      "patterns": ["accuracy", "accuracies"],
+      "aliases": []
+    },
+    {
+      "canonical": "image classification",
+      "type": "task",
+      "patterns": ["image classification", "image recognition"],
+      "aliases": ["image recognition"]
+    },
+    {
+      "canonical": "object recognition",
+      "type": "task",
+      "patterns": ["object recognition"],
+      "aliases": []
+    },
+    {
+      "canonical": "object detection",
+      "type": "task",
+      "patterns": ["object detection", "detection"],
+      "aliases": []
+    },
+    {
+      "canonical": "semantic segmentation",
+      "type": "task",
+      "patterns": ["semantic segmentation", "segmentation"],
+      "aliases": []
+    },
+    {
+      "canonical": "degradation problem",
+      "type": "finding",
+      "patterns": ["degradation problem", "degradation"],
+      "aliases": []
+    },
+    {
+      "canonical": "vanishing gradient",
+      "type": "finding",
+      "patterns": ["vanishing gradient", "vanishing gradients", "vanishing-gradient"],
+      "aliases": []
+    },
+    {
+      "canonical": "Kaiming He",
+      "type": "researcher",
+      "patterns": ["Kaiming He"],
+      "aliases": []
+    },
+    {
+      "canonical": "Gao Huang",
+      "type": "researcher",
+      "patterns": ["Gao Huang"],
+      "aliases": []
+    }
+  ]
+}

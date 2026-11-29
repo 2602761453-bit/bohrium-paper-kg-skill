@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "description": "Closed entity-type vocabulary for the paper knowledge graph. A node must use exactly one of these types; untyped or free-text types are rejected.",
+  "types": [
+    {
+      "name": "method",
+      "label_zh": "方法/模型",
+      "definition": "A named model, algorithm, framework, or approach that can be used to solve a task (e.g., ResNet, DenseNet, Transformer).",
+      "examples": ["ResNet", "DenseNet", "Transformer", "BERT"],
+      "not_examples": ["residual connection (component)", "image classification (task)"]
+    },
+    {
+      "name": "component",
+      "label_zh": "组件/技术",
+      "definition": "A named architectural element, training technique, or sub-module that is part of a method (e.g., shortcut connection, batch normalization, dense connectivity).",
+      "examples": ["shortcut connection", "batch normalization", "dense connectivity", "ReLU"],
+      "not_examples": ["ResNet (method)", "ImageNet (dataset)"]
+    },
+    {
+      "name": "dataset",
+      "label_zh": "数据集/基准",
+      "definition": "A named dataset or benchmark used for training/evaluation (e.g., ImageNet, CIFAR-10, SVHN, GLUE).",
+      "examples": ["ImageNet", "CIFAR-10", "CIFAR-100", "SVHN"],
+      "not_examples": ["ILSVRC 2015 competition (event, not a dataset) unless the source explicitly equates it with the dataset"]
+    },
+    {
+      "name": "metric",
+      "label_zh": "指标",
+      "definition": "A named quantitative measure of performance (e.g., top-1 error, accuracy, F1, AUC).",
+      "examples": ["top-1 error", "top-5 error", "accuracy", "F1"],
+      "not_examples": ["3.57% (a value, not a metric)"]
+    },
+    {
+      "name": "task",
+      "label_zh": "任务",
+      "definition": "A named scientific or engineering task that a method addresses (e.g., image classification, object detection, machine translation).",
+      "examples": ["image classification", "object detection", "semantic segmentation"],
+      "not_examples": ["ImageNet (dataset)"]
+    },
+    {
+      "name": "material",
+      "label_zh": "材料/样品",
+      "definition": "A named chemical compound, material, sample, or structure studied in the paper (for materials/chemistry cases).",
+      "examples": ["neotame", "Li+", "graphene"],
+      "not_examples": ["method name"]
+    },
+    {
+      "name": "researcher",
+      "label_zh": "研究者",
+      "definition": "A named person who authored or is explicitly credited with a method/paper.",
+      "examples": ["Kaiming He", "Gao Huang"],
+      "not_examples": ["anonymous reviewer"]
+    },
+    {
+      "name": "finding",
+      "label_zh": "结论/发现",
+      "definition": "A conclusion, claim, or empirical finding explicitly stated in a paper (e.g., 'plain networks degrade with depth').",
+      "examples": ["degradation problem", "dense connectivity reduces parameters"],
+      "not_examples": ["a broad topic heading"]
+    }
+  ]
+}

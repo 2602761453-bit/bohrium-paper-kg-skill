@@ -1,0 +1,43 @@
+{
+  "description": "Synthetic JATS-like mini corpus used only to exercise the text/paragraph evidence mode. It is not a real paper and must not be presented as one.",
+  "papers": [
+    {
+      "paper_id": "J1",
+      "title": "Synthetic JATS paper A (DenseNet-style)",
+      "authors": ["A. Author"],
+      "paragraphs": [
+        {
+          "paragraph_id": "J1-p1",
+          "text": "We introduce the Dense Convolutional Network (DenseNet), which uses dense connectivity."
+        },
+        {
+          "paragraph_id": "J1-p2",
+          "text": "DenseNets achieve lower error rates than ResNet on CIFAR-10."
+        },
+        {
+          "paragraph_id": "J1-p3",
+          "text": "The evaluations use CIFAR-10 and CIFAR-100."
+        }
+      ]
+    },
+    {
+      "paper_id": "J2",
+      "title": "Synthetic JATS paper B (ResNet-style)",
+      "authors": ["B. Author"],
+      "paragraphs": [
+        {
+          "paragraph_id": "J2-p1",
+          "text": "Residual Networks (ResNets) are strong baselines for image classification."
+        },
+        {
+          "paragraph_id": "J2-p2",
+          "text": "On ImageNet, ResNet is evaluated with 50 layers."
+        },
+        {
+          "paragraph_id": "J2-p3",
+          "text": "ResNet uses shortcut connections."
+        }
+      ]
+    }
+  ]
+}
